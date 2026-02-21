@@ -58,7 +58,7 @@
 | Agent 1 架构师 | P1 | 细化 API 契约与 Schema | `AGENT.md` 初版分工对齐 | 无 |
 | Agent 2 后端 AI | P2 准备 | 预研模型接入与 Mock 策略 | 待开始 | 等待 P1 契约冻结 |
 | Agent 3 前端 | P3 准备 | 页面信息架构与组件树 | 待开始 | 等待 P1 契约冻结 |
-| Agent 4 QA/DevOps | P5 进行中 | pytest 与 Docker 基线落地并验证 | 健康检查服务 + 3轮pytest通过 + compose构建启动验证 + 契约测试骨架 | 等待 Agent 1/2 确认核心接口路径后转实测 |
+| Agent 4 QA/DevOps | P5 进行中 | pytest 与 Docker 基线落地并验证 | 健康检查服务 + 3轮pytest通过 + compose构建启动验证 + 契约测试骨架 + QA脚本/排障文档/CI基线 | 等待 Agent 1/2 确认核心接口路径后转实测 |
 
 ## 7. 阶段更新规则（每完成一个阶段必须更新本文件）
 
@@ -116,6 +116,21 @@
 - 需要 Agent 1/2 对齐：
   - Agent 1：确认核心接口路径与方法是否与契约测试一致
   - Agent 2：接口落地后开启 `MEMCAP_ENABLE_CONTRACT_TESTS=1` 执行实测并修复差异
+
+### 2026-02-21 / Agent4 联调脚本与排障文档补齐（跨 Agent 执行入口）
+
+- 完成项：
+  - 新增脚本：
+    - `scripts/qa/run_pytest.sh`
+    - `scripts/qa/run_contract_tests.sh`
+    - `scripts/qa/docker_smoke.sh`
+  - 新增文档：
+    - `docs/qa/integration-checklist.md`
+    - `docs/qa/network-troubleshooting.md`
+  - 新增 CI 基线：`.github/workflows/qa-baseline.yml`
+- 协作约定：
+  - Agent2：接口发布后，按脚本执行契约测试并回传失败路径
+  - Agent3：联调异常按排障清单回传复现命令与错误日志
 
 ## 9. 风险与应对
 

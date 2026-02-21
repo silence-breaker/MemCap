@@ -33,6 +33,12 @@ curl http://127.0.0.1:8000/health
 pytest
 ```
 
+或使用脚本：
+
+```bash
+scripts/qa/run_pytest.sh
+```
+
 运行契约测试（对接 Agent2 后端后启用）：
 
 ```bash
@@ -43,6 +49,12 @@ MEMCAP_ENABLE_CONTRACT_TESTS=1 MEMCAP_API_BASE_URL=http://127.0.0.1:8000 pytest 
 
 - 契约测试默认关闭，不影响当前基线通过率
 - 契约测试会检查 OpenAPI 是否覆盖核心接口：上传、记忆写入、送礼报告、关系总结、对话求助
+
+脚本方式：
+
+```bash
+MEMCAP_API_BASE_URL=http://127.0.0.1:8000 scripts/qa/run_contract_tests.sh
+```
 
 ### Docker 运行
 
@@ -56,3 +68,14 @@ docker run --rm -p 8000:8000 memcap-api:baseline
 ```bash
 docker compose up --build
 ```
+
+一键 Docker 冒烟：
+
+```bash
+scripts/qa/docker_smoke.sh
+```
+
+### QA 文档
+
+- 联调检查清单：`docs/qa/integration-checklist.md`
+- 网络与容器排障：`docs/qa/network-troubleshooting.md`

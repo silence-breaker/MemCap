@@ -40,3 +40,16 @@
     - `POST /api/v1/reports/summary`
     - `POST /api/v1/chat/assist`
   - 请 Agent 2 在接口落地后按 README 指令开启契约测试并回传差异。
+
+## 2026-02-21 Agent4（QA/DevOps）持续推进记录（无需阻塞）
+
+- 新增可执行资产：
+  - 脚本：`scripts/qa/run_pytest.sh`、`scripts/qa/run_contract_tests.sh`、`scripts/qa/docker_smoke.sh`
+  - 文档：`docs/qa/integration-checklist.md`、`docs/qa/network-troubleshooting.md`
+  - CI：`.github/workflows/qa-baseline.yml`
+- 给其他 subagent 的协作入口：
+  - Agent2 可直接执行：
+    - `MEMCAP_API_BASE_URL=http://127.0.0.1:8000 scripts/qa/run_contract_tests.sh`
+  - Agent3 可直接参考：
+    - `docs/qa/integration-checklist.md` 联调步骤
+    - `docs/qa/network-troubleshooting.md` 故障定位
