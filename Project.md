@@ -47,7 +47,7 @@
 | P2 | 后端骨架与 Mock 打通 | FastAPI 路由、SQLite 模型、Mock 推理链路 | Agent 2 | 未开始 |
 | P3 | 小程序端 MVP 页面 | 上传页、记忆卡片页、报告页、求助对话页 | Agent 3 | 未开始 |
 | P4 | 联调与端到端可用 | 前后端联调、错误处理、基础鉴权 | Agent 2/3 | 未开始 |
-| P5 | 测试与容器化 | pytest、Dockerfile、联调脚本 | Agent 4 | 未开始 |
+| P5 | 测试与容器化 | pytest、Dockerfile、联调脚本 | Agent 4 | 进行中（基线已建立并验证） |
 | P6 | 报告质量优化 | 提示词与模板迭代、评测基线 | Agent 2/4 | 未开始 |
 | P7 | 发布准备 | 发布清单、监控与回滚方案 | Agent 4 | 未开始 |
 
@@ -58,7 +58,7 @@
 | Agent 1 架构师 | P1 | 细化 API 契约与 Schema | `AGENT.md` 初版分工对齐 | 无 |
 | Agent 2 后端 AI | P2 准备 | 预研模型接入与 Mock 策略 | 待开始 | 等待 P1 契约冻结 |
 | Agent 3 前端 | P3 准备 | 页面信息架构与组件树 | 待开始 | 等待 P1 契约冻结 |
-| Agent 4 QA/DevOps | P5 准备 | 测试框架与容器基线设计 | 待开始 | 等待 P2/P3 初版代码 |
+| Agent 4 QA/DevOps | P5 进行中 | pytest 与 Docker 基线落地并验证 | 健康检查服务 + 3轮pytest通过 + compose构建启动验证 + 契约测试骨架 | 等待 Agent 1/2 确认核心接口路径后转实测 |
 
 ## 7. 阶段更新规则（每完成一个阶段必须更新本文件）
 
@@ -82,6 +82,40 @@
   - P1 未冻结前，前后端并行开发存在返工风险
 - 下一步：
   - 由 Agent 1 输出 API/Schema v1.0
+
+### 2026-02-21 / Agent4 基线初始化（P5 预热）
+
+- 完成项：
+  - 建立最小 FastAPI 健康检查服务（`GET /health`）
+  - 建立 pytest 基线（`pytest.ini` + `tests/test_health.py`）
+  - 建立 Docker 基线（`Dockerfile` + `docker-compose.yml` + `.dockerignore`）
+  - 更新 `README.md` 的运行与测试指引
+- 当前限制：
+  - 业务 API 尚未落地，当前仅覆盖冒烟级可用性测试
+- 下一步：
+  - Agent 2 提供路由后补齐接口契约测试、异常分支测试与联调脚本
+
+### 2026-02-21 / Agent4 基线验证完成（P5 持续推进）
+
+- 验证项：
+  - Python 虚拟环境创建并安装 `requirements-dev.txt`
+  - `pytest` 连续执行 3 轮，均通过（1 passed）
+  - `docker compose config` 配置校验通过
+  - `docker compose build` 镜像构建通过
+  - `docker compose up -d` 后 `GET /health` 返回 200
+  - 容器健康状态从 `starting` 进入 `healthy`
+- 当前结论：
+  - QA/DevOps 基线可复现，具备后续接入业务 API 的测试扩展条件
+
+### 2026-02-21 / Agent4 契约测试骨架就绪（跨 Agent 对齐中）
+
+- 完成项：
+  - 新增 `tests/contract/test_core_api_contract.py`，覆盖核心链路契约校验骨架
+  - 核心校验目标：上传、记忆写入、送礼建议、关系总结、对话求助
+  - 默认关闭契约测试，避免在 Agent2 未完成接口前阻塞基线
+- 需要 Agent 1/2 对齐：
+  - Agent 1：确认核心接口路径与方法是否与契约测试一致
+  - Agent 2：接口落地后开启 `MEMCAP_ENABLE_CONTRACT_TESTS=1` 执行实测并修复差异
 
 ## 9. 风险与应对
 
